@@ -274,6 +274,34 @@ class List<T> {
     return newList;
   }
 
+  // ********************************** insertSorted() **********************************
+  // Question 2: Inserts an item in sorted order (ascending)
+  void insertSorted(T item) {
+    Node<T> newNode = new Node<>(item);
+    
+    // If list is empty or item should be inserted at front
+    if (this.isEmpty() || item.compareTo(this.head.getElement()) < 0) {
+      newNode.setNext(this.head);
+      this.head = newNode;
+      this.size++;
+      System.out.println("Item inserted in sorted order at position 0");
+      return;
+    }
+    
+    // Find the correct position to insert
+    Node<T> temp = this.head;
+    while (temp.getNext() != null && 
+           item.compareTo(temp.getNext().getElement()) > 0) {
+      temp = temp.getNext();
+    }
+    
+    // Insert the new node
+    newNode.setNext(temp.getNext());
+    temp.setNext(newNode);
+    this.size++;
+    System.out.println("Item inserted in sorted order");
+  }
+
 
 }
 
