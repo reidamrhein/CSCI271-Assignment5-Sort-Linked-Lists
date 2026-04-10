@@ -1,7 +1,6 @@
 // Java Program to Implement Generic Linked List
 
 // Importing all input output classes
-import java.io.*;
 import java.util.Scanner;
 
 // Node Class: (Generic Node class for LinkedList)
@@ -231,6 +230,48 @@ class List<T> {
       res = temp.getElement();
     }
     return res;
+  }
+
+  // ********************************** splitAt() **********************************
+  // Question 1: Splits the list at the given index
+  // Returns a new list containing elements from index to n-1
+  // Current list is modified to contain elements from 0 to index-1
+  List<T> splitAt(int index) {
+    if (index < 0 || index > this.size) {
+      System.out.println("Index out of bounds for splitAt!");
+      return null;
+    }
+    
+    List<T> newList = new List<>();
+    
+    if (index == 0) {
+      // Move all elements to new list
+      newList.head = this.head;
+      newList.size = this.size;
+      this.head = null;
+      this.size = 0;
+    } else if (index == this.size) {
+      // No elements to move to new list
+      return newList;
+    } else {
+      // Find the node at position index-1 (the last node to keep)
+      Node<T> temp = this.head;
+      int count = 0;
+      while (count < index - 1) {
+        temp = temp.getNext();
+        count++;
+      }
+      
+      // The node at index becomes the head of the new list
+      newList.head = temp.getNext();
+      newList.size = this.size - index;
+      
+      // Disconnect the two lists
+      temp.setNext(null);
+      this.size = index;
+    }
+    
+    return newList;
   }
 
 
