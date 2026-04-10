@@ -302,6 +302,45 @@ class List<T> {
     System.out.println("Item inserted in sorted order");
   }
 
+  // ********************************** insertionSort() **********************************
+  // Question 3: Sorts the list using recursive merge-sort style with insertSorted
+  void insertionSort() {
+    if (this.isEmpty()) {
+      System.out.println("Cannot sort an empty list!");
+      return;
+    }
+    
+    if (this.size <= 1) {
+      return; // Already sorted
+    }
+    
+    // Split the list at the middle
+    int mid = this.size / 2;
+    List<T> rightList = this.splitAt(mid);
+    List<T> leftList = new List<>();
+    
+    // Move all elements from current list to leftList (this now has left part)
+    leftList.head = this.head;
+    leftList.size = this.size;
+    this.head = null;
+    this.size = 0;
+    
+    // Recursively sort both halves
+    leftList.insertionSort();
+    rightList.insertionSort();
+    
+    // Merge the two sorted lists by inserting all elements from rightList into leftList
+    Node<T> temp = rightList.head;
+    while (temp != null) {
+      leftList.insertSorted(temp.getElement());
+      temp = temp.getNext();
+    }
+    
+    // Make the current list point to the sorted result
+    this.head = leftList.head;
+    this.size = leftList.size;
+  }
+
 
 }
 
