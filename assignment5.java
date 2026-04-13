@@ -42,7 +42,7 @@ class Node<T> {
 }
 
 // List Class: ( Generic LinkedList class)
-class List<T> {
+class List<T extends Comparable<T>> {
 
   // Generic Node instance
   private Node<T> head;
